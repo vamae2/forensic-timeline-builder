@@ -1,2 +1,164 @@
-# forensic-timeline-builder
-A Python command-line tool for building chronological forensic timelines from security events, browser history and Windows Event Logs, with UTC normalization, evidence references and SHA-256 integrity verification.
+# Windows Forensic Incident Timeline Builder
+
+A Python command-line tool for reconstructing incident timelines from digital evidence and security event data.
+
+The goal is to combine events from different sources into a chronological timeline while preserving evidence integrity and traceability.
+
+> **Status: Planning**
+>
+> The first release will support synthetic CSV event data. Browser history and Windows Event Log support will follow in later releases.
+
+## Overview
+
+During forensic investigations, relevant events are often scattered across multiple sources with different timestamp formats and data structures.
+
+This project aims to simplify timeline reconstruction by normalizing timestamps to UTC, sorting events chronologically and preserving references to their original evidence.
+
+## Example
+
+### Input - `events.csv`
+
+```csv
+timestamp,event_type,message
+2025-01-15T10:22:00Z,process.start,Suspicious process started
+2025-01-15T11:17:00+01:00,login.success,User login succeeded
+2025-01-15T10:15:00Z,login.failure,User login failed
+```
+
+### Expected Timeline
+
+| Timestamp (UTC)     | Event type    | Description                |
+| ------------------- | ------------- | -------------------------- |
+| 2025-01-15 10:15:00 | login.failure | User login failed          |
+| 2025-01-15 10:17:00 | login.success | User login succeeded       |
+| 2025-01-15 10:22:00 | process.start | Suspicious process started |
+
+This example demonstrates timestamp normalization and chronological sorting. Exported events will also include evidence references and source information.
+
+## Roadmap
+
+### v0.1.0 - Core Timeline Builder
+
+- [ ] Command-line interface
+- [ ] CSV parsing and input validation
+- [ ] UTC timestamp normalization
+- [ ] Chronological sorting
+- [ ] SHA-256 source file hashing
+- [ ] Evidence record references
+- [ ] CSV export and execution summary
+- [ ] Automated testing and CI
+
+### v0.2.0 - Browser History
+
+- [ ] Chromium browser history parser
+- [ ] SQLite database validation
+- [ ] Browser timestamp conversion
+- [ ] URL, page title and visit record extraction
+- [ ] Synthetic test database
+
+### v0.3.0 - Search and Multiple Sources
+
+- [ ] JSON input and output
+- [ ] Multiple evidence sources
+- [ ] Keyword, date range and event type filtering
+
+### v0.4.0 - Windows Event Logs
+
+- [ ] EVTX file parsing
+- [ ] Successful logons (4624)
+- [ ] Failed logons (4625)
+- [ ] Process creation (4688)
+- [ ] Event record and provider references
+
+### v1.0.0 - Stable Release
+
+- [ ] Validation against forensic reference datasets
+- [ ] Comparison with established forensic tools
+- [ ] Performance testing
+- [ ] Documentation and known limitations
+
+## Event Schema
+
+All parsers will use a common event structure.
+
+| Field           | Description               |
+| --------------- | ------------------------- |
+| `timestamp_utc` | Normalized UTC timestamp  |
+| `timestamp_raw` | Original timestamp        |
+| `event_type`    | Event category            |
+| `message`       | Event description         |
+| `source_name`   | Evidence source           |
+| `source_type`   | Input format              |
+| `source_sha256` | Source file hash          |
+| `record_ref`    | Original record reference |
+
+## Architecture
+
+The application will be divided into independent components for parsing, timestamp normalization, evidence handling, timeline processing and exporting.
+
+This keeps the code easier to maintain, test and extend as new evidence formats are introduced.
+
+## Evidence Handling
+
+- Treat evidence files as read-only.
+- Work with supplied evidence copies.
+- Preserve original timestamps and duplicate events.
+- Calculate SHA-256 hashes of source files.
+- Maintain references to original evidence records.
+- Report invalid records without silently discarding them.
+- Use synthetic or publicly approved test data.
+- Never overwrite evidence files.
+
+File hashing helps verify content integrity but does not replace proper evidence acquisition or chain-of-custody procedures.
+
+## Limitations
+
+- Input timestamps must include an explicit UTC offset or UTC designator.
+- Source system clocks may be inaccurate.
+- Chronological proximity does not establish causation.
+- The tool does not automatically identify malicious activity.
+- Live evidence acquisition and deleted artifact recovery are outside the initial scope.
+- The project has not yet been validated for operational forensic investigations.
+
+## Technology Stack
+
+- **Python** - Core application
+- **SQLite** - Browser history analysis
+- **pytest** - Automated testing
+- **Ruff** - Linting and formatting
+- **GitHub Actions** - Continuous integration
+- **Git** - Version control
+
+## Installation
+
+Installation and usage instructions will be added with the first functional release.
+
+## Testing and Validation
+
+Testing will cover input validation, timestamp conversion, evidence integrity and complete processing workflows on Windows and Linux.
+
+Future releases will be evaluated against documented forensic datasets and compared with established tools. Known discrepancies and limitations will be documented.
+
+## References
+
+This project takes inspiration from established digital forensic tools and resources:
+
+- [Volatility_3](https://github.com/volatilityfoundation/volatility3)
+- [Plaso / log2timeline](https://github.com/log2timeline/plaso)
+- [Plaso Documentation](https://plaso.readthedocs.io/en/latest)
+- [The Sleuth Kit](https://github.com/sleuthkit/sleuthkit)
+- [NIST Computer Forensic Reference Data Sets](https://www.nist.gov/itl/ssd/computer-forensic-reference-data-set-cfreds)
+
+## Ethical Use
+
+This project is intended for authorized digital forensic analysis, incident response, research and education. Only process evidence you have permission to access.
+
+## Contributing
+
+<!-- Suggestions, contributions and bug reports are welcome through GitHub Issues. Please use synthetic data when reporting issues and avoid sharing sensitive evidence. -->
+
+For now, I'm developing this project independently to complete the planned roadmap. Contributions will be welcome once v1.0.0 is released.
+
+## License
+
+Licensed under the MIT License. See [LICENSE](LICENSE) for details.
