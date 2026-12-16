@@ -13,7 +13,7 @@ authors = [{ name = "vamae2" }]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-cov"]
+dev = ["pytest", "pytest-cov", "ruff"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -24,3 +24,10 @@ python_files = ["test_*.py"]
 python_functions = ["test_*"]
 python_classes = ["Test*"]
 addopts = ["--cov=forensic_timeline_builder", "--cov-report=term-missing"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"]
