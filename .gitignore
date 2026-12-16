@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific local forensic data and generated files
+/evidence/
+/output/
+/reports/
+/cases/
