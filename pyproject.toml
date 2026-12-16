@@ -12,5 +12,14 @@ license = "MIT"
 authors = [{ name = "vamae2" }]
 dependencies = []
 
+[dependency-groups]
+dev = ["pytest", "pytest-cov"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+python_classes = ["Test*"]
