@@ -4,7 +4,7 @@ A Python command-line tool for reconstructing incident timelines from digital ev
 
 The goal is to combine events from different sources into a chronological timeline while preserving evidence integrity and traceability.
 
-> **Status: Planning**
+> **Status: Development**
 >
 > The first release will support synthetic CSV event data. Browser history and Windows Event Log support will follow in later releases.
 
@@ -129,9 +129,44 @@ File hashing helps verify content integrity but does not replace proper evidence
 - **GitHub Actions** - Continuous integration
 - **Git** - Version control
 
-## Installation
+## Development Setup
 
-Installation and usage instructions will be added with the first functional release.
+### Requirements
+
+- Python 3.12+
+- pip
+- Git
+
+The project uses setuptools (77.0.3+) and a `src/` package layout.
+
+### Environment Setup
+
+1. Clone the repository.
+2. Open the project in your preferred editor.
+3. Create and activate a `.venv` virtual environment.
+4. Install the project with `pip install .`.
+5. Verify that `forensic_timeline_builder` can be imported from outside the repository.
+
+### Dependencies
+
+There are currently no third-party runtime dependencies. pytest and Ruff are planned for testing, linting, and formatting.
+
+### Local Development Data
+
+The following directories are excluded from version control:
+
+| Directory   | Purpose                  |
+| ----------- | ------------------------ |
+| `evidence/` | Local evidence           |
+| `output/`   | Generated timelines      |
+| `reports/`  | Investigation reports    |
+| `cases/`    | Investigation workspaces |
+
+Keep private forensic evidence outside the repository whenever possible. Only commit synthetic or approved public test data.
+
+## Usage
+
+CLI instructions will be added with the first functional release.
 
 ## Testing and Validation
 
