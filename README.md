@@ -144,14 +144,57 @@ The project uses setuptools (77.0.3+) and a `src/` package layout.
 1. Clone the repository.
 2. Open the project in your preferred editor.
 3. Create and activate a `.venv` virtual environment.
-4. Install the project with `pip install .`.
-5. Verify that `forensic_timeline_builder` can be imported from outside the repository.
+4. Install the project in editable mode with its development dependencies:
+   ```powershell
+   python -m pip install -e ".[dev]"
+   ```
+5. Run the test suite:
+   ```powershell
+   python -m pytest
+   ```
+6. Verify that `forensic_timeline_builder` can be imported from outside the repository.
 
 ### Dependencies
 
-There are currently no third-party runtime dependencies. pytest and Ruff are planned for testing, linting, and formatting.
+The application has no third-party runtime dependencies.
 
-### Local Development Data
+Development dependencies are listed in the `dev` extra in `pyproject.toml`:
+
+- `pytest` - automated testing
+- `pytest-cov` - coverage reporting
+
+Ruff is planned for linting and formatting.
+
+## Testing and Validation
+
+### Running Tests Locally
+
+Activate the virtual environment and install the project with its development dependencies:
+
+`python -m pip install -e ".[dev]"`
+
+Run the tests from the repository root:
+
+`python -m pytest`
+
+### Test Coverage
+
+Coverage is reported automatically, showing statement coverage and untested lines.
+
+### Test Conventions
+
+- Tests are located in `tests/`.
+- Test files follow the `test_*.py` pattern.
+- Test functions start with `test_`.
+- Test classes start with `Test`.
+
+### Validation Strategy
+
+Testing will cover input validation, timestamp conversion, evidence integrity and complete processing workflows on Windows and Linux.
+
+Future releases will be evaluated against documented forensic datasets and compared with established tools. Known discrepancies and limitations will be documented.
+
+## Local Development Data
 
 The following directories are excluded from version control:
 
@@ -167,12 +210,6 @@ Keep private forensic evidence outside the repository whenever possible. Only co
 ## Usage
 
 CLI instructions will be added with the first functional release.
-
-## Testing and Validation
-
-Testing will cover input validation, timestamp conversion, evidence integrity and complete processing workflows on Windows and Linux.
-
-Future releases will be evaluated against documented forensic datasets and compared with established tools. Known discrepancies and limitations will be documented.
 
 ## References
 
