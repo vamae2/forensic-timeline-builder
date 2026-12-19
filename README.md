@@ -90,7 +90,7 @@ All parsers will use a common event structure.
 | `source_name`   | Evidence source           |
 | `source_type`   | Input format              |
 | `source_sha256` | Source file hash          |
-| `record_ref`    | Original record reference |
+| `source_ref`    | Original record reference |
 
 ## Architecture
 
