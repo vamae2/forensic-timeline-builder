@@ -162,7 +162,7 @@ Development dependencies are listed in the `dev` extra in `pyproject.toml`:
 
 - `pytest` - automated testing
 - `pytest-cov` - coverage reporting
-- `ruff`- linting and formatting
+- `ruff` - linting and formatting
 
 ## Testing and Validation
 
@@ -180,7 +180,7 @@ Run the tests from the repository root:
 
 The [CI workflow](.github/workflows/ci.yml) runs on every push and pull request using Python 3.12 on Ubuntu and Windows.
 
-It installs development dependencies, checks linging and formatting with Ruff, and runs pytest with coverage. All checks must pass.
+It installs development dependencies, checks linting and formatting with Ruff, and runs pytest with coverage. All checks must pass.
 
 ### Test Coverage
 
