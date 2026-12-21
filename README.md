@@ -92,6 +92,40 @@ All parsers will use a common event structure.
 | `source_sha256` | Source file hash          |
 | `source_ref`    | Original record reference |
 
+### Timestamp Handling
+
+Each event stores two timestamps:
+
+| Field           | Type                    | Purpose                                       |
+| --------------- | ----------------------- | --------------------------------------------- |
+| `timestamp_raw` | String                  | Original timestamp as provided by the source. |
+| `timestamp_utc` | Timezone-aware datetime | Event timestamp converted to UTC.             |
+
+The original timestamp is kept unchanged, including its format, UTC offset and precision.
+
+UTC allows events from different time zones to be compared and sorted consistently.
+
+#### Normalization Examples
+
+| Original timestamp          | Normalized UTC timestamp   |
+| --------------------------- | -------------------------- |
+| `2025-01-15T10:15:00Z`      | `2025-01-15T10:15:00Z`     |
+| `2025-01-15T11:17:00+01:00` | `2025-01-15T10:17:00Z`     |
+| `2025-01-15T05:22:00-05:00` | `2025-01-15T10:22:00Z`     |
+| `2025-01-15T10:15:00.123Z`  | `2025-01-15T10:15:00.123Z` |
+| `2025-01-16T00:30:00+02:00` | `2025-01-15T22:30:00Z`     |
+
+#### Validation and Assumptions
+
+- Raw timestamps must not be empty or contain only whitespace.
+- Normalized timestamps must be timezone-aware with a UTC offset of zero.
+- Synthetic CSV timestamps must include an explicit offset or UTC designator (`Z`).
+- Conversion must not depend on the system's local timezone.
+
+The event model validates both fields independently. Parsing and UTC conversion will be implemented separately.
+
+Normalization preserves the recorded point in time but does not correct inaccurate source clocks or guarantee timestamp accuracy.
+
 ## Architecture
 
 The application will be divided into independent components for parsing, timestamp normalization, evidence handling, timeline processing and exporting.
@@ -113,7 +147,7 @@ File hashing helps verify content integrity but does not replace proper evidence
 
 ## Limitations
 
-- Input timestamps must include an explicit UTC offset or UTC designator.
+- Synthetic CSV timestamps must include an explicit UTC offset or UTC designator.
 - Source system clocks may be inaccurate.
 - Chronological proximity does not establish causation.
 - The tool does not automatically identify malicious activity.
